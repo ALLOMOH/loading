@@ -1,13 +1,34 @@
 const loadingDiv = document.querySelector(".loading");
 
-
 let count = 0;
+let loaded = false;
 
-setInterval (() =>{
-    loadcount.innerText = count;
-    progressbar.style.width = `${count}%`;
-    loadingDiv.style.opacity = count / 100;
-    count >= 100 ? count = 0 : count++;
-    
-},1000);
+const interval =  setInterval (() =>{
+    if(count < 101){
+        loadcount.textContent = count++;
+        progressbar.style.width = count++ + "%";
+    }else if(loaded){
+        loadingDiv.style.opacity = 0;
+        clearInterval(interval);
+        setTimeout(() => {
+            loadingDiv.style.display = "none";
+        }, 450)
+    }
+},25);
+
+
+const handlerLading = () =>{
+    console.log("loading");
+    loaded = true;
+}
+
+window.addEventListener("load",() => {
+    handlerLading();
+})
+
+window.removeEventListener("load",() => {
+    handlerLading();
+});
+
+
 
